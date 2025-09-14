@@ -8,6 +8,11 @@
     <template #no-data>
       <div class="pa-6 text-center">No hay usuarios para mostrar.</div>
     </template>
+
+    <!-- Formatear la columna de fecha de creación -->
+    <template #item.created_at="{ item }">
+      {{ formatDate(item.created_at) }}
+    </template>
   </v-data-table>
 </template>
 
@@ -15,7 +20,7 @@
 import { ref, onMounted, computed } from 'vue'
 import api from '@/services/api'
 
-type Usuario = { id:number; nombre:string; email:string; rol:'admin'|'usuario' }
+type Usuario = { id:number; nombre:string; email:string; rol:'admin'|'usuario'; created_at?: string }
 
 const props = defineProps<{ searchTerm?: string }>()
 
@@ -26,6 +31,7 @@ const headers = [
   { title: 'Nombre', value: 'nombre' },
   { title: 'Email',  value: 'email' },
   { title: 'Rol',    value: 'rol' },
+  { title: 'Creado', value: 'created_at' },
 ]
 
 // carga desde la API
@@ -50,6 +56,13 @@ const filtered = computed(() => {
     u.rol.toLowerCase().includes(q)
   )
 })
+
+const formatDate = (s?: string) => {
+  if (!s) return ''
+  const d = new Date(s)
+  if (isNaN(d.getTime())) return s
+  return new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' }).format(d)
+}
 
 // recargar si quieres al cambiar término (opcional)
 /* watch(() => props.searchTerm, () => { ... }) */
