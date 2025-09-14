@@ -11,6 +11,9 @@ const router = createRouter({
     { path: '/usuarios/nuevo', name: 'usuarios-nuevo', component: () => import('@/views/UserForm.vue'), meta: { requiresAuth: true } },
     { path: '/usuarios/:id/editar', name: 'usuarios-editar', component: () => import('@/views/UserForm.vue'), props: true, meta: { requiresAuth: true } },
 
+    // Nueva vista para tareas
+    { path: '/tareas', name: 'tareas', component: () => import('@/views/TasksList.vue'), meta: { requiresAuth: true } },
+
     { path: '/:pathMatch(.*)*', redirect: '/usuarios' },
   ],
 })

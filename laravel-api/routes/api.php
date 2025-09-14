@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UsuarioController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\TareaController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -26,6 +27,13 @@ Route::prefix('usuarios')->group(function () {
     Route::get('/getUser/{id}', [UsuarioController::class, 'show']);
     Route::put('/updateUser/{id}', [UsuarioController::class, 'update']);
     Route::delete('/deleteUser/{id}', [UsuarioController::class, 'destroy']);
+});
+
+// Rutas para tareas
+Route::prefix('tareas')->group(function () {
+    Route::get('/', [TareaController::class, 'index']); // listado
+    Route::post('/', [TareaController::class, 'store']); // crear
+    Route::get('/export/pendientes', [TareaController::class, 'exportPendientes']); // CSV
 });
 
 Route::post('/login', [AuthController::class, 'login']);
